@@ -36,6 +36,9 @@ how the repository is organized and how to work in it.
   datasets are set here, not in code.
 - `notebooks/`: Jupyter notebooks that load results and plot them
   (`read_summary.ipynb`). Figures are written to `figures/<benchmark>/`.
+  `distance.ipynb` is the exception: it runs SEGUL and scikit-bio itself
+  (with `skbio_distance.py` as the scikit-bio runner) to validate and time
+  `segul align distance`.
 - `data/`: input datasets (ignored by git, large). Benchmarks always use the
   data in this folder, not datasets elsewhere on the machine.
   - `data/raw-reads/`: 3 paired raw gzipped FASTQ samples (`*_READ1.fq.gz`,
@@ -100,13 +103,14 @@ uv run jupyter lab                                     # interactive
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/read_summary.ipynb
 ```
 
-- Notebooks read `results/<benchmark>/latest.csv`, never re-run tools.
+- Notebooks read `results/<benchmark>/latest.csv`, never re-run tools, except
+  `distance.ipynb`, which runs them when `RUN = True` (about 80 minutes).
 - Plotting uses pandas and matplotlib. Save figures to `figures/<benchmark>/`
   as PNG.
 - Colors are ColorBrewer Dark2 (`matplotlib.colormaps["Dark2"]`), one fixed
   color per tool: SEGUL slot 1 (teal), fastp slot 2 (orange), FastQC slot 3
-  (purple). New tools take the next slot. Modes are told apart by marker and
-  line style, not color.
+  (purple), scikit-bio slot 4 (pink). New tools take the next slot. Modes
+  are told apart by marker and line style, not color.
 - Commit notebooks executed, so plots show on GitHub.
 
 ## Coding style

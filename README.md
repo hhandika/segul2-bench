@@ -35,3 +35,17 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/read_summar
 
 Figures are saved to `figures/read-summary/`. See `bench/read-summary.toml`
 for settings and for what each tool computes in each mode.
+
+## Genetic distance: SEGUL vs scikit-bio
+
+Validates `segul align distance` (p, JC69, K2P, TN93) against scikit-bio's
+`align_dists` on the Esselstyn 2021 and Oliveros 2019 UCE loci in
+`data/alignments/`, and compares wall time and peak memory. The notebook runs
+both tools (about 80 minutes); set `RUN = False` to reload the last results.
+
+```bash
+uv run jupyter nbconvert --to notebook --execute --inplace \
+    --ExecutePreprocessor.timeout=-1 notebooks/distance.ipynb
+```
+
+Results go to `results/distance/` and figures to `figures/distance/`.
